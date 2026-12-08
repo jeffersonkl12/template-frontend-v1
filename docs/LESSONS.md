@@ -34,9 +34,9 @@ Formato de cada entrada (mais recente no topo):
 
 ## Build falha em `CarouselContent.vue` (TS6133)
 
-- **Status:** Pendente
-- **Descrição:** o arquivo do registry do shadcn-vue usa `ref="carouselRef"` e o `vue-tsc`, com `noUnusedLocals`, acusa `carouselRef` como não usado. `bun run build` falha. Uma correção foi aplicada e depois o arquivo voltou ao original.
-- **Resolução:** trocar por uma função de ref. Reaplicar caso o componente seja reinstalado.
+- **Status:** Resolvido
+- **Descrição:** o arquivo do registry do shadcn-vue usa `ref="carouselRef"` e o `vue-tsc`, com `noUnusedLocals`, acusa `carouselRef` como não usado, o que quebra o `bun run build`.
+- **Resolução:** trocar por uma função de ref. `shadcn-vue add --overwrite` desfaz a correção: reaplicar nesse caso.
 
 ```vue
 <script setup lang="ts">

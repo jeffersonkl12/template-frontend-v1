@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { lenisOptions } from '@boot/lenis.boot'
-import HelloWorld from '@components/HelloWorld.vue'
+import HomeStart from '@pages/home/HomeStart.page.vue'
 import { VueLenis } from 'lenis/vue'
 </script>
 
 <template>
   <VueLenis root :options="lenisOptions" />
-  <HelloWorld />
+  <HomeStart />
 </template>

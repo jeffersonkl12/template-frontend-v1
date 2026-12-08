@@ -14,6 +14,12 @@ Formato de cada entrada (mais recente no topo):
 
 ---
 
+## Biome não reinclui pasta depois de ignorar o diretório pai
+
+- **Status:** Resolvido
+- **Descrição:** `"!src/components/ui"` seguido de `"src/components/ui/typography/**"` continuava ignorando a subpasta, sem aviso.
+- **Resolução:** usar `"!src/components/ui/*"` e depois `"src/components/ui/<name>"`. Conferir se a contagem de arquivos do `bun run lint` aumentou.
+
 ## Lenis rola a página atrás de modais
 
 - **Status:** Resolvido
@@ -56,9 +62,9 @@ function setCarouselRef(element: Element | ComponentPublicInstance | null): void
 
 ## CSS de demonstração do Vite conflita com o tema
 
-- **Status:** Pendente
-- **Descrição:** `src/style.css` ainda tem os estilos do starter. `h1`/`h2` globais vencem as classes do Tailwind, `#app` centraliza o texto e limita a largura, o modo escuro do sistema troca `--accent` e `--border` sem trocar o fundo, e a fonte Inter é baixada mas não aplicada.
-- **Resolução:** remover o CSS e o conteúdo de demonstração, mantendo só tokens e base do shadcn-vue, e definir `--font-sans` no `@theme`.
+- **Status:** Resolvido
+- **Descrição:** os estilos do starter venciam as classes do Tailwind, centralizavam o texto, misturavam tema claro e escuro e impediam a fonte Inter de ser aplicada.
+- **Resolução:** `src/style.css` mantém só tokens, base e tipografia. O modo escuro depende da classe `.dark` no `html`; não siga `prefers-color-scheme` em CSS solto.
 
 ## `cn()` remove tokens de tipografia com prefixo `text-`
 

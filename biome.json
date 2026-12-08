@@ -8,7 +8,8 @@
   "files": {
     "includes": [
       "**",
-      "!src/components/ui",
+      "!src/components/ui/*",
+      "src/components/ui/typography",
       "!src/lib",
       "!.agents",
       "!.claude",

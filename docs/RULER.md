@@ -317,20 +317,30 @@ Regras:
 
 Cor nova é declarada em `:root`, em `.dark` e exposta no `@theme inline`.
 
-### Tipografia composta
+### Tipografia
 
-Estilos de texto recorrentes viram um utilitário em `src/style.css`:
+**Todo título, subtítulo e texto usa os componentes de `@components/ui/typography`.** Não monte tipografia com `text-*` e `font-*` soltos.
 
-```css
-@utility title-sm {
-  @apply text-xl leading-tight font-semibold;
-}
+| Componente | `size` (padrão em negrito) | Tag padrão | Extra |
+| --- | --- | --- | --- |
+| `TypographyTitle` | `xl`, **`lg`**, `md`, `sm` | `h2` | |
+| `TypographySubtitle` | `lg`, **`md`**, `sm` | `p` | cor secundária |
+| `TypographyText` | `lg`, **`md`**, `sm`, `caption` | `p` | `tone`: **`default`**, `muted`, `destructive` |
+
+```vue
+<TypographyTitle as="h1" size="xl">Dashboard</TypographyTitle>
+<TypographyText size="sm" tone="muted">Updated today</TypographyText>
 ```
 
-> **Não use o prefixo `text-` nesses nomes.** O `cn()` confunde `text-title-sm` com uma cor e o **remove em silêncio** ao combinar com `text-muted-foreground`. Use `title-sm`, `title-lg`, `body-sm`, `caption`.
+- `size` é o visual; `as` é a semântica. Escolha a tag pela hierarquia da página (um único `h1`).
+- Para aplicar o mesmo estilo em outro elemento, use o utilitário: `title-lg`, `subtitle-md`, `body-sm`, `caption`.
+- Estilo novo: crie o `@utility` em `src/style.css` e a variante em `typography/index.ts`.
+
+> **Não use o prefixo `text-` nesses nomes.** O `cn()` confunde `text-title-sm` com uma cor e o **remove em silêncio** ao combinar com `text-muted-foreground`.
 
 ### Unidades
 
+- A fonte raiz é fluida (`src/style.css`): `1rem` vale 16px até 1280px de largura e chega a 20px em telas muito grandes. Tudo em `rem` escala junto. Não defina `font-size` em `html` ou `body` em outro lugar.
 - Use a escala do Tailwind para espaçamento (`p-4` = `1rem`).
 - Valor arbitrário só em espaçamento ou dimensão sem equivalente na escala, e **em `rem`**: `max-w-[45rem]`.
 - **`px` não é usado**, exceto em breakpoint customizado. Os utilitários nativos de borda (`border`) são aceitos. O lint não detecta `px`: a responsabilidade é de quem escreve.
@@ -409,7 +419,7 @@ bun run lint:fix   # apply safe fixes
 
 **O lint não barra** (revise você mesmo): sufixo e pasta do arquivo, código em inglês, uso de `as` e `unknown`, `px`, responsividade e reuso.
 
-- `components/ui/` e `lib/` ficam fora do Biome, para o código do shadcn-vue continuar comparável com o registry.
+- `components/ui/` e `lib/` ficam fora do Biome, para o código do shadcn-vue continuar comparável com o registry. Exceção: `components/ui/typography/`, que é código próprio. Ao criar um componente base, inclua a pasta dele em `files.includes` no `biome.json`.
 - Não use `// biome-ignore` para passar no lint. Se uma exceção for legítima, explique o motivo no próprio comentário.
 
 ## 15. Checklist antes de entregar
